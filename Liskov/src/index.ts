@@ -1,3 +1,5 @@
+import { Admin, BaseUser, Customer, User } from "./permission";
+
 class BirdBase {
     makeSound() {}
 }
@@ -30,7 +32,7 @@ class Penguine extends BirdBase{
     }
 }
 
-
+// Bird activity
 function makeBirdFly(bird:Bird) {
     bird.fly();
 }
@@ -41,3 +43,16 @@ function makeBirdSound(bird:BirdBase) {
 
 makeBirdFly(new Sparrow());
 makeBirdSound(new Penguine());
+
+
+
+// User Activity
+function userAccess(user:User)  {
+    user.getAccessLevel();
+}
+
+function userRole(user:BaseUser) {
+    user.getRole();
+}
+userAccess(new Admin());
+userRole(new Customer());
